@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "react-bootstrap": "^2.10.10",
+    "react-icons": "^5.7.0",
+    "react-router-dom": "^7.18.7"
+  }
+}
