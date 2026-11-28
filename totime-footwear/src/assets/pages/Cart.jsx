@@ -1,11 +1,9 @@
 import { Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { FiTrash2, FiMinus, FiPlus } from 'react-icons/fi';
-import { FaWhatsapp } from 'react-icons/fa';
 import { useCart } from '../context/cartStore';
 import ProductImage from '../components/product/ProductImage';
 
-const WHATSAPP_NUMBER = '919876543210'; // change to the real number
 const FREE_SHIPPING_ABOVE = 999;
 
 export default function Cart() {
@@ -22,11 +20,6 @@ export default function Cart() {
   }
 
   const shipping = total >= FREE_SHIPPING_ABOVE ? 0 : 79;
-
-  const orderText =
-    'Hi TO TIME, I would like to order:\n' +
-    items.map((i) => `- ${i.name}, UK ${i.size}, Qty ${i.qty}, ₹${(i.price * i.qty).toLocaleString('en-IN')}`).join('\n') +
-    `\nTotal: ₹${(total + shipping).toLocaleString('en-IN')}`;
 
   return (
     <Container className="py-4">
@@ -72,16 +65,8 @@ export default function Cart() {
             <div className="d-flex justify-content-between fw-bold fs-5 mb-3">
               <span>Total</span><span>₹{(total + shipping).toLocaleString('en-IN')}</span>
             </div>
-            <a
-              className="btn btn-success w-100 py-2"
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaWhatsapp /> Order on WhatsApp
-            </a>
             <p className="small text-muted mt-2 mb-0">
-              We confirm stock, payment and delivery with you on WhatsApp.
+              Need help with your order? Contact us at hello@totime.in.
             </p>
           </div>
         </Col>
