@@ -1,0 +1,21 @@
+{
+  "name": "backend-express",
+  "version": "1.0.0",
+  "description": "Separate Express API for TO TIME Footwear",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "provision:admin": "node scripts/provision-admin.js"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.1",
+    "razorpay": "^2.9.8"
+  }
+}
