@@ -10,8 +10,8 @@ export default function Contact() {
       <Container className="py-5">
         <Row className="g-5">
           <Col lg={3}><ContactInfo /></Col>
-          <Col lg={4}><StoreLocation /></Col>
-          <Col lg={5}><CustomerService /></Col>
+          <Col lg={5}><StoreLocation /></Col>
+          <Col lg={4}><CustomerService /></Col>
         </Row>
       </Container>
       <CtaBanner />
