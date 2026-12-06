@@ -60,8 +60,9 @@ export async function getCategories() {
   try {
     const result = await apiRequest('/categories');
     return result.categories || [];
-  } catch (error) {
-    if (error.status && error.status < 500) throw error;
+  } catch {
+    // Vercel's static frontend has no /api routes by itself. Keep category
+    // filters available from the bundled catalogue until an API is connected.
     return [...new Set(localProducts.map((product) => product.category))].map((name) => ({
       id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       name,
@@ -83,11 +84,8 @@ export async function getProducts(parameters = {}) {
   let result;
   try {
     result = await apiRequest(`/products${suffix}`);
-  } catch (error) {
-    if (error.status && error.status < 500) {
-      if (error.status !== 404) throw error;
-      return { ...getLocalProducts(parameters), source: 'local-fallback' };
-    }
+  } catch {
+    // Keep the shop visible when the API is unavailable or misconfigured.
     return { ...getLocalProducts(parameters), source: 'local-fallback' };
   }
 
