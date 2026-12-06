@@ -14,6 +14,7 @@
 
 # Environment files and local environment overrides
 **/.env*
+!backend-express/.env.example
 *.local
 
 # Logs and generated runtime data

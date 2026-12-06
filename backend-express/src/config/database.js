@@ -2,6 +2,14 @@ require('dotenv').config();
 const mysql = require('mysql2/promise');
 
 const databaseName = process.env.DB_NAME || 'totime_footwear';
+const databaseSslEnabled = process.env.DB_SSL?.toLowerCase() === 'true';
+const databaseCa = process.env.DB_SSL_CA?.replace(/\\n/g, '\n').trim();
+const ssl = databaseSslEnabled
+  ? {
+      rejectUnauthorized: true,
+      ...(databaseCa ? { ca: databaseCa } : {}),
+    }
+  : undefined;
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
@@ -9,6 +17,7 @@ const pool = mysql.createPool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: databaseName,
+  ...(ssl ? { ssl } : {}),
 
   allowPublicKeyRetrieval: true,
 
